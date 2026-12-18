@@ -1,3 +1,9 @@
+# Eclipse workspace
+Aplicacao/.metadata/
+
+# Arquivos temporários
+*.tmp
+
 # Compiled class file
 *.class
 
