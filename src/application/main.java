@@ -32,7 +32,7 @@ public class main {
 					Utils.columnFormat("", 30, 20)+" | "+
 					Utils.columnFormat("", 30, 20)+" | "+
 					Utils.columnFormat("", 11, 7)+" | "+	
-					Utils.columnFormat("", 30, 20)+" |"	
+					Utils.columnFormat("", 30, 20)+" |"	 
 			);
 			while(rs.next()) {
 				System.out.println("|"+
