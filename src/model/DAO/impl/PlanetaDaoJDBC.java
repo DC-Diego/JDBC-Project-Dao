@@ -17,7 +17,6 @@ public class PlanetaDaoJDBC implements PlanetaDao{
 	
 	public PlanetaDaoJDBC(Connection conn) {
 		this.conn = conn;
-		
 	}
 	
 	
@@ -59,8 +58,8 @@ public class PlanetaDaoJDBC implements PlanetaDao{
 		}catch(SQLException err) {
 			err.printStackTrace();
 		}finally {
-			DB.closeStatement(ps);
 			DB.closeResultSet(rs);
+			DB.closeStatement(ps);
 		}
 		
 		

@@ -1,7 +1,9 @@
 package application;
 
 import model.DAO.Dao_Factory;
+import model.DAO.PilotoDao;
 import model.DAO.PlanetaDao;
+import model.entities.Piloto;
 import model.entities.Planeta;
 
 public class main {
@@ -13,7 +15,11 @@ public class main {
 		PlanetaDao pdao = Dao_Factory.createPlanetaDao();
 		Planeta planeta = pdao.findById(5);
 		
+		PilotoDao pilotoDao = Dao_Factory.createPilotoDao();
+		Piloto piloto = pilotoDao.findById(1);
+		
 		System.out.println(planeta);
+		System.out.println(piloto);
 		
 		
 		/*

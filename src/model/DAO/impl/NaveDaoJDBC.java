@@ -1,12 +1,23 @@
 package model.DAO.impl;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.List;
 
+import db.DB;
 import model.DAO.NaveDao;
 import model.entities.Nave;
 
 public class NaveDaoJDBC implements NaveDao{
-
+	
+	private Connection conn = null;
+	
+	public NaveDaoJDBC(Connection conn) {
+		this.conn = conn;
+		
+	}
 	@Override
 	public void insert(Nave obj) {
 		// TODO Auto-generated method stub
@@ -27,9 +38,30 @@ public class NaveDaoJDBC implements NaveDao{
 
 	@Override
 	public Nave findById(Integer id) {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		try {
+			ps = conn.prepareStatement("SELECT * FROM Nave WHERE id_nave = ?;");
+			ps.setInt(1,  id);
+			rs = ps.executeQuery();
+			
+			if(rs.next()) {
+				Nave nave = instantiateNave(rs);
+				return nave;
+			}
+			return null;
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}finally {
+			DB.closeResultSet(rs);
+			DB.closeStatement(ps);
+			
+		}
+		
 		return null;
 	}
+	
 
 	@Override
 	public List<Nave> findAll() {
@@ -37,5 +69,17 @@ public class NaveDaoJDBC implements NaveDao{
 		return null;
 	}
 
+	
+	public Nave instantiateNave(ResultSet rs) throws SQLException{
+		Nave nave = new Nave();
+		nave.setId_nave(rs.getInt("id_nave"));
+		nave.setNome_nave(rs.getString("nome_nave"));
+		nave.setTipo_nave(rs.getString("tipo_nave"));
+		nave.setVelocidade_nave(rs.getDouble("velocidade_nave"));
+		
+		return nave;
+		
+	}
+	
 	
 }

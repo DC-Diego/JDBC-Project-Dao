@@ -1,12 +1,28 @@
 package model.DAO.impl;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.List;
 
+import db.DB;
 import model.DAO.DepartamentoDao;
 import model.entities.Departamento;
+import model.entities.Planeta;
 
 public class DepartamentoDaoJDBC implements DepartamentoDao{
 
+
+	
+	private Connection conn = null;
+	
+	public DepartamentoDaoJDBC(Connection conn) {
+		this.conn = conn;
+		
+	}
+	
+	
 	@Override
 	public void insert(Departamento obj) {
 		// TODO Auto-generated method stub
@@ -27,17 +43,62 @@ public class DepartamentoDaoJDBC implements DepartamentoDao{
 
 	@Override
 	public Departamento findById(Integer id) {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		try {
+			ps = conn.prepareStatement("SELECT * FROM DepartamentoDePilotos, Planeta "
+					+"WHERE id_dept = ? AND localizacao = id_planeta;");
+			
+			ps.setInt(1, id);
+			rs = ps.executeQuery();
+			if(rs.next()) {
+				Planeta planeta = instantiatePlaneta(rs);								
+				Departamento dept = instantiateDepartamento(rs, planeta);
+				
+				return dept;
+			}
+			return null;
+			
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}finally {
+			DB.closeResultSet(rs);
+			DB.closeStatement(ps);
+		}
+		
+		
 		return null;
 	}
+
+
 
 	@Override
 	public List<Departamento> findAll() {
 		// TODO Auto-generated method stub
 		return null;
 	}
+	
+	private Departamento instantiateDepartamento(ResultSet rs, Planeta planeta) throws SQLException {
+		Departamento dept = new Departamento();
+		dept.setId_dept(rs.getInt("id_dept"));
+		dept.setNome_dept(rs.getString("nome_dept"));
+		dept.setEspecialidade(rs.getString("especialidade"));
+		dept.setLocalizacao(planeta);
+		return dept;
+	}
 
 	
-	
+	private Planeta instantiatePlaneta(ResultSet rs) throws SQLException {
+		Planeta planeta = new Planeta();
+		planeta.setId_planeta(rs.getInt("id_planeta"));
+		planeta.setNome_planeta(rs.getString("nome_planeta"));
+		planeta.setTemperatura(rs.getDouble("temperatura"));
+		planeta.setTipo(rs.getString("tipo"));
+		planeta.setSistema_origem(rs.getString("sistema_origem"));
+
+		return planeta;
+	}
+
 	
 }
