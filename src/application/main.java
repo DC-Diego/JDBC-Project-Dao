@@ -26,16 +26,16 @@ public class main {
 		System.out.println(piloto);
 		
 		System.out.println();
-		List<Piloto_Nave> list = Dao_Factory.createPiloto_NaveDao().findByPiloto(piloto);
+		List<Piloto_Nave> list = Dao_Factory.createPiloto_NaveDao().findByPiloto(new Piloto(7, null, null, null, null, null, null, null));
 		for(Piloto_Nave p : list) {
-			System.out.println(p.getId_nave().getNome_nave());
+			System.out.println(p.getId_nave().getNome_nave()+" "+p.getId_piloto().getNome_piloto());
 			
 		}
 		
 		System.out.println();
 		List<Piloto_Nave> list2 = Dao_Factory.createPiloto_NaveDao().findByNave(new Nave(14, null, null, null));
 		for(Piloto_Nave p : list2) {
-			System.out.println(p.getId_piloto().getNome_piloto());
+			System.out.println(p.getId_piloto().getNome_piloto()+" "+p.getId_nave().getNome_nave());
 			
 		}
 		

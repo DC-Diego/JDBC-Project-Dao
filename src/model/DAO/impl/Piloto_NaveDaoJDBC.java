@@ -5,7 +5,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import db.DB;
 import model.DAO.Piloto_NaveDao;
@@ -53,21 +55,31 @@ public class Piloto_NaveDaoJDBC implements Piloto_NaveDao{
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		try {
-			ps = conn.prepareStatement("SELECT P.*, " 
+			ps = conn.prepareStatement("SELECT P.*, N.*, " 
 					  +"D.id_dept AS 'D_id', D.nome_dept AS 'D_name', D.especialidade AS 'D_esp', "
 					  +"O.id_planeta AS 'O_id', O.nome_planeta AS 'O_name', O.tipo AS 'O_tipo', O.temperatura AS 'O_temp', O.sistema_origem AS 'O_syst', "
 					  +"L.id_planeta AS 'L_id', L.nome_planeta AS 'L_name', L.tipo AS 'L_tipo', L.temperatura AS 'L_temp', L.sistema_origem AS 'L_syst' "
-					  +"FROM Piloto AS P, DepartamentoDePilotos AS D, Planeta AS L, Planeta AS O "
+					  +"FROM Piloto AS P, DepartamentoDePilotos AS D, Planeta AS L, Planeta AS O, Nave AS N "
 					  +"WHERE P.id_dept = D.id_dept AND P.planeta_origem = O.id_planeta AND D.localizacao = L.id_planeta "
-					  +"AND P.id_piloto IN (SELECT id_piloto FROM Piloto_nave WHERE id_nave = ?);");
+					  +"AND P.id_piloto IN (SELECT id_piloto FROM Piloto_nave WHERE id_nave = ?) AND N.id_nave = ?;");
 			
 			
 			ps.setInt(1, nave.getId_nave());
+			ps.setInt(2, nave.getId_nave());
 			rs = ps.executeQuery();
 			List<Piloto_Nave> list = new ArrayList<>();
+			
+			Map<Integer, Nave> map = new HashMap<>();
+			
 			while(rs.next()) {
-				Piloto_Nave pn = new Piloto_Nave();
-				pn.setId_nave(nave);
+				Nave nav = map.get(rs.getInt("id_nave"));
+				if(nav == null) {
+					nav = instantiateNave(rs);
+					map.put(rs.getInt("id_nave"), nav);
+				}
+				Piloto_Nave pn = new Piloto_Nave();				
+				pn.setId_nave(nav);
+				
 				Planeta P_dept = instantiatePlanetaDepartamento(rs);
 				Departamento dept = instantiateDepartamento(rs, P_dept);
 				Planeta planeta_piloto = instantiatePlanetaPiloto(rs);
@@ -92,14 +104,31 @@ public class Piloto_NaveDaoJDBC implements Piloto_NaveDao{
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		try {
-			ps = conn.prepareStatement("SELECT * FROM Nave WHERE id_nave IN "
-					+ "(SELECT id_nave FROM Piloto_nave WHERE id_piloto = ?);");
+			ps = conn.prepareStatement("SELECT P.*, N.*, "
+					  +"D.id_dept AS 'D_id', D.nome_dept AS 'D_name', D.especialidade AS 'D_esp', "
+					  +"O.id_planeta AS 'O_id', O.nome_planeta AS 'O_name', O.tipo AS 'O_tipo', O.temperatura AS 'O_temp', O.sistema_origem AS 'O_syst', "
+					  +"L.id_planeta AS 'L_id', L.nome_planeta AS 'L_name', L.tipo AS 'L_tipo', L.temperatura AS 'L_temp', L.sistema_origem AS 'L_syst' "
+					  +"FROM Piloto AS P, DepartamentoDePilotos AS D, Planeta AS L, Planeta AS O, Nave AS N "
+					  +"WHERE P.id_dept = D.id_dept AND P.planeta_origem = O.id_planeta AND D.localizacao = L.id_planeta "
+					  +"AND N.id_nave IN (SELECT id_nave FROM Piloto_nave WHERE id_piloto = ?) AND P.id_piloto = ?;");
 			ps.setInt(1, piloto.getId_piloto());
+			ps.setInt(2, piloto.getId_piloto());
 			rs = ps.executeQuery();
 			List<Piloto_Nave> list = new ArrayList<>();
+			Map<Integer, Piloto> map = new HashMap<>();
+			
 			while(rs.next()) {
+				Piloto p = map.get(rs.getInt("id_piloto"));
+				if(p == null) {
+					Planeta P_dept = instantiatePlanetaDepartamento(rs);
+					Departamento dept = instantiateDepartamento(rs, P_dept);
+					Planeta planeta_piloto = instantiatePlanetaPiloto(rs);
+					p = instantiatePiloto(rs, dept, planeta_piloto);
+
+					map.put(rs.getInt("id_piloto"), p);
+				}
 				Piloto_Nave pn = new Piloto_Nave();
-				pn.setId_piloto(piloto);
+				pn.setId_piloto(p);
 				pn.setId_nave(instantiateNave(rs));
 				list.add(pn);
 			}
