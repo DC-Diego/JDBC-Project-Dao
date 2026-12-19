@@ -1,5 +1,6 @@
  package model.DAO;
 
+import db.DB;
 import model.DAO.impl.DepartamentoDaoJDBC;
 import model.DAO.impl.NaveDaoJDBC;
 import model.DAO.impl.PilotoDaoJDBC;
@@ -19,7 +20,7 @@ public class Dao_Factory {
 		return new PilotoDaoJDBC();
 	}
 	public static PlanetaDao createPlanetaDao() {
-		return new PlanetaDaoJDBC();
+		return new PlanetaDaoJDBC(DB.getConnection());
 	}
 	public static Piloto_NaveDao createPiloto_NaveDao() {
 		return new Piloto_NaveDaoJDBC();

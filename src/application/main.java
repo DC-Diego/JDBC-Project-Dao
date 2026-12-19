@@ -1,17 +1,22 @@
 package application;
 
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
-
-import utils.Utils;
-import db.DB;
+import model.DAO.Dao_Factory;
+import model.DAO.PlanetaDao;
+import model.entities.Planeta;
 
 public class main {
 
 	public static void main(String[] args) {
 
+		
+		
+		PlanetaDao pdao = Dao_Factory.createPlanetaDao();
+		Planeta planeta = pdao.findById(5);
+		
+		System.out.println(planeta);
+		
+		
+		/*
 		Connection conn = null;
 		Statement st = null;
 		ResultSet rs = null;
@@ -57,7 +62,7 @@ public class main {
 			DB.closeResultSet(rs);
 			DB.closeStatement(st);
 			DB.closeConnection();
-		}
+		}*/
 		
 	}
 
