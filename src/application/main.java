@@ -1,9 +1,13 @@
 package application;
 
+import java.util.List;
+
 import model.DAO.Dao_Factory;
 import model.DAO.PilotoDao;
 import model.DAO.PlanetaDao;
+import model.entities.Nave;
 import model.entities.Piloto;
+import model.entities.Piloto_Nave;
 import model.entities.Planeta;
 
 public class main {
@@ -16,11 +20,24 @@ public class main {
 		Planeta planeta = pdao.findById(5);
 		
 		PilotoDao pilotoDao = Dao_Factory.createPilotoDao();
-		Piloto piloto = pilotoDao.findById(1);
+		Piloto piloto = pilotoDao.findById(7);
 		
 		System.out.println(planeta);
 		System.out.println(piloto);
 		
+		System.out.println();
+		List<Piloto_Nave> list = Dao_Factory.createPiloto_NaveDao().findByPiloto(piloto);
+		for(Piloto_Nave p : list) {
+			System.out.println(p.getId_nave().getNome_nave());
+			
+		}
+		
+		System.out.println();
+		List<Piloto_Nave> list2 = Dao_Factory.createPiloto_NaveDao().findByNave(new Nave(14, null, null, null));
+		for(Piloto_Nave p : list2) {
+			System.out.println(p.getId_piloto().getNome_piloto());
+			
+		}
 		
 		/*
 		Connection conn = null;
