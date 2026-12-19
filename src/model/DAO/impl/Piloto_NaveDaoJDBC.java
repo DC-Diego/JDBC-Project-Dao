@@ -46,8 +46,62 @@ public class Piloto_NaveDaoJDBC implements Piloto_NaveDao{
 	
 	@Override
 	public List<Piloto_Nave> findAll() {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		try {
+			ps = conn.prepareStatement("SELECT P.*, "
+				    +"D.id_dept AS 'D_id', D.nome_dept AS 'D_name', D.especialidade AS 'D_esp', "
+					+"O.id_planeta AS 'O_id', O.nome_planeta AS 'O_name', O.tipo AS 'O_tipo', O.temperatura AS 'O_temp', O.sistema_origem AS 'O_syst', "
+					+"L.id_planeta AS 'L_id', L.nome_planeta AS 'L_name', L.tipo AS 'L_tipo', L.temperatura AS 'L_temp', L.sistema_origem AS 'L_syst', "
+				    +"N.* "
+					+"FROM Piloto_Nave PN "
+				    +"INNER JOIN Piloto P ON PN.id_piloto = P.id_piloto "
+				    +"INNER JOIN Nave N ON PN.id_nave = N.id_nave "
+					+"INNER JOIN Planeta O ON P.planeta_origem = O.id_planeta "
+					+"INNER JOIN DepartamentoDePilotos D ON P.id_dept = D.id_dept "
+					+"INNER JOIN Planeta L ON D.localizacao = L.id_planeta;");
+			
+			
+			rs = ps.executeQuery();
+			List<Piloto_Nave> list = new ArrayList<>();
+			
+			Map<Integer, Nave> mapNave = new HashMap<>();
+			Map<Integer, Piloto> mapPiloto = new HashMap<>();
+			
+			while(rs.next()) {
+				Nave nav = mapNave.get(rs.getInt("id_nave"));
+				if(nav == null) {
+					nav = instantiateNave(rs);
+					mapNave.put(rs.getInt("id_nave"), nav);
+				}
+				
+				Piloto p = mapPiloto.get(rs.getInt("id_piloto"));
+				if(p == null) {
+					Planeta P_dept = instantiatePlanetaDepartamento(rs);
+					Departamento dept = instantiateDepartamento(rs, P_dept);
+					Planeta planeta_piloto = instantiatePlanetaPiloto(rs);
+					p = instantiatePiloto(rs, dept, planeta_piloto);
+
+					mapPiloto.put(rs.getInt("id_piloto"), p);
+				}
+				
+				
+				Piloto_Nave pn = new Piloto_Nave();				
+				pn.setId_nave(nav);
+				pn.setId_piloto(p);
+				list.add(pn);
+			}
+			return list;
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}finally {
+			DB.closeResultSet(rs);
+			DB.closeStatement(ps);
+		}
+		
 		return null;
+
 	}
 
 	@Override

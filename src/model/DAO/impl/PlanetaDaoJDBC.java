@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import db.DB;
@@ -81,7 +82,26 @@ public class PlanetaDaoJDBC implements PlanetaDao{
 
 	@Override
 	public List<Planeta> findAll() {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		try {
+			ps = conn.prepareStatement("SELECT * FROM Planeta;");
+
+			rs = ps.executeQuery();
+			List<Planeta> list = new ArrayList<>();
+			while(rs.next()) {
+				Planeta planeta = instantiatePlaneta(rs);
+				list.add(planeta);
+			}
+			return list;			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}finally {
+			DB.closeResultSet(rs);
+			DB.closeStatement(ps);
+		}
+		
+		
 		return null;
 	}
 

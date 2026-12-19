@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import db.DB;
@@ -42,7 +43,6 @@ public class PilotoDaoJDBC implements PilotoDao{
 
 	@Override
 	public Piloto findById(Integer id) {
-		// TODO Auto-generated method stub
 		PreparedStatement ps = null;
 		ResultSet rs = null;
 		try {
@@ -81,7 +81,36 @@ public class PilotoDaoJDBC implements PilotoDao{
 
 	@Override
 	public List<Piloto> findAll() {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		try {
+			ps = conn.prepareStatement(
+					"SELECT P.*, "
+					+"D.id_dept AS 'D_id', D.nome_dept AS 'D_name', D.especialidade AS 'D_esp', " 
+					+"O.id_planeta AS 'O_id', O.nome_planeta AS 'O_name', O.tipo AS 'O_tipo', O.temperatura AS 'O_temp', O.sistema_origem AS 'O_syst', "
+					+"L.id_planeta AS 'L_id', L.nome_planeta AS 'L_name', L.tipo AS 'L_tipo', L.temperatura AS 'L_temp', L.sistema_origem AS 'L_syst' "
+					+"FROM Piloto AS P, DepartamentoDePilotos AS D, Planeta AS L, Planeta AS O "
+					+"WHERE P.id_dept = D.id_dept AND P.planeta_origem = L.id_planeta AND D.localizacao = O.id_planeta ORDER BY P.id_piloto;");
+			rs = ps.executeQuery();
+			List<Piloto> list = new ArrayList<>();
+			while(rs.next()) {
+				Planeta P_dept = instantiatePlanetaDepartamento(rs);
+				Departamento dept = instantiateDepartamento(rs, P_dept);
+				Planeta planeta_piloto = instantiatePlanetaPiloto(rs);
+				
+				Piloto piloto = instantiatePiloto(rs, dept, planeta_piloto);
+				list.add(piloto);
+			}
+			return list;
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}finally {
+			DB.closeResultSet(rs);
+			DB.closeStatement(ps);
+		}
+		
+		
 		return null;
 	}
 	

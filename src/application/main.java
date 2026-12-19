@@ -3,8 +3,12 @@ package application;
 import java.util.List;
 
 import model.DAO.Dao_Factory;
+import model.DAO.DepartamentoDao;
+import model.DAO.NaveDao;
 import model.DAO.PilotoDao;
+import model.DAO.Piloto_NaveDao;
 import model.DAO.PlanetaDao;
+import model.entities.Departamento;
 import model.entities.Nave;
 import model.entities.Piloto;
 import model.entities.Piloto_Nave;
@@ -21,6 +25,14 @@ public class main {
 		
 		PilotoDao pilotoDao = Dao_Factory.createPilotoDao();
 		Piloto piloto = pilotoDao.findById(7);
+		
+		NaveDao naveDao = Dao_Factory.createNaveDao();
+		
+		DepartamentoDao departamentoDao = Dao_Factory.createDepartamentoDao();
+
+		Piloto_NaveDao piloto_naveDao = Dao_Factory.createPiloto_NaveDao();
+
+	
 		
 		System.out.println(planeta);
 		System.out.println(piloto);
@@ -39,6 +51,41 @@ public class main {
 			
 		}
 		
+		
+		System.out.println();
+		
+		for(Planeta p : pdao.findAll()) {
+			System.out.println(p);
+			
+		}
+		
+
+		System.out.println();
+		
+		for(Nave p : naveDao.findAll()) {
+			System.out.println(p);
+			
+		}
+		
+		System.out.println();
+		
+		for(Departamento p : departamentoDao.findAll()) {
+			System.out.println(p);
+			
+		}
+		System.out.println();
+		
+		for(Piloto p : pilotoDao.findAll()) {
+			System.out.println(p);
+			
+		}
+		
+		System.out.println();
+		
+		for(Piloto_Nave p : piloto_naveDao.findAll()) {
+			System.out.println(p);
+			
+		}
 		/*
 		Connection conn = null;
 		Statement st = null;

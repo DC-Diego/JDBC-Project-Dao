@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import db.DB;
@@ -75,7 +76,29 @@ public class DepartamentoDaoJDBC implements DepartamentoDao{
 
 	@Override
 	public List<Departamento> findAll() {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		try {
+			ps = conn.prepareStatement("SELECT * FROM DepartamentoDePilotos, Planeta "
+					+"WHERE localizacao = id_planeta;");
+			
+			rs = ps.executeQuery();
+			List<Departamento> list = new ArrayList<>();
+			while(rs.next()) {
+				Planeta planeta = instantiatePlaneta(rs);								
+				Departamento dept = instantiateDepartamento(rs, planeta);
+				list.add(dept);
+			}
+			return list;
+			
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}finally {
+			DB.closeResultSet(rs);
+			DB.closeStatement(ps);
+		}
+		
 		return null;
 	}
 	

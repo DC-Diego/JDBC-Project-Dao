@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import db.DB;
@@ -65,7 +66,27 @@ public class NaveDaoJDBC implements NaveDao{
 
 	@Override
 	public List<Nave> findAll() {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		try {
+			ps = conn.prepareStatement("SELECT * FROM Nave;");
+			rs = ps.executeQuery();
+			
+			List<Nave> list = new ArrayList<>();
+			while(rs.next()) {
+				Nave nave = instantiateNave(rs);
+				list.add(nave);
+			}
+			return list;
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}finally {
+			DB.closeResultSet(rs);
+			DB.closeStatement(ps);
+			
+		}
+		
 		return null;
 	}
 
