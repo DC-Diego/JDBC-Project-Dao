@@ -4,7 +4,7 @@ import java.util.List;
 
 import model.entities.Piloto_Nave;
 
-public interface Piloto_NaveDAO {
+public interface Piloto_NaveDao {
 	void insert(Piloto_Nave obj);
 	void update(Piloto_Nave obj);
 	void deleteById(Piloto_Nave obj);

@@ -1,0 +1,27 @@
+ package model.DAO;
+
+import model.DAO.impl.DepartamentoDaoJDBC;
+import model.DAO.impl.NaveDaoJDBC;
+import model.DAO.impl.PilotoDaoJDBC;
+import model.DAO.impl.Piloto_NaveDaoJDBC;
+import model.DAO.impl.PlanetaDaoJDBC;
+
+public class Dao_Factory {
+
+	public static DepartamentoDao createDepartamentoDao() {
+		return new DepartamentoDaoJDBC();
+	}
+	
+	public static NaveDao createNaveDao() {
+		return new NaveDaoJDBC();
+	}
+	public static PilotoDao createPilotoDao() {
+		return new PilotoDaoJDBC();
+	}
+	public static PlanetaDao createPlanetaDao() {
+		return new PlanetaDaoJDBC();
+	}
+	public static Piloto_NaveDao createPiloto_NaveDao() {
+		return new Piloto_NaveDaoJDBC();
+	}
+}

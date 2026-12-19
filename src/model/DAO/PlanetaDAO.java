@@ -4,7 +4,7 @@ import java.util.List;
 
 import model.entities.Planeta;
 
-public interface PlanetaDAO {
+public interface PlanetaDao {
 	void insert(Planeta obj);
 	void update(Planeta obj);
 	void deleteById(Planeta obj);
