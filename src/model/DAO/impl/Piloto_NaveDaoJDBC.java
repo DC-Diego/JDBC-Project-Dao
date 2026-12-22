@@ -4,12 +4,14 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import db.DB;
+import db.DBException;
 import model.DAO.Piloto_NaveDao;
 import model.entities.Departamento;
 import model.entities.Nave;
@@ -27,7 +29,21 @@ public class Piloto_NaveDaoJDBC implements Piloto_NaveDao{
 	
 	@Override
 	public void insert(Piloto_Nave obj) {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		try {
+			ps = conn.prepareStatement("INSERT INTO Piloto_Nave(id_nave, id_piloto) VALUES (?,?);");
+			ps.setInt(1, obj.getId_nave().getId_nave());
+			ps.setInt(2, obj.getId_piloto().getId_piloto());
+			int r = ps.executeUpdate();
+			if(r <= 0) {
+				throw new DBException("Nothing inserted!");	
+			}
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}
+		
+		
 		
 	}
 

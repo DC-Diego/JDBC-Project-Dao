@@ -86,6 +86,32 @@ public class main {
 			System.out.println(p);
 			
 		}
+		
+		System.out.println();
+		
+		for(Piloto p : pilotoDao.findByDepartamento(new Departamento(4, null, null, null))) {
+			System.out.println(p);
+			
+		}
+		
+		
+		//Planeta pl = new Planeta(null, "Venus", "Rochoso", 9999.99, "Solar");
+//		Planeta pl = new Planeta(null, "Mercurio", "Rochoso", 999.99, "Solar");
+		Planeta pl = new Planeta(null, "Urano", "Gasoso", 99.99, "Solar");
+		pdao.insert(pl);
+		System.out.println("\n\nPlaneta inserido:\n"+pl);
+		
+		
+		
+		System.out.println("\nPlanetas: \n");
+		for(Planeta p :  pdao.findAll()) {
+			System.out.println(p);
+			
+		}
+		
+		
+		
+		
 		/*
 		Connection conn = null;
 		Statement st = null;

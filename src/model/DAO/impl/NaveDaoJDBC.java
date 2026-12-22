@@ -4,10 +4,12 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
 import db.DB;
+import db.DBException;
 import model.DAO.NaveDao;
 import model.entities.Nave;
 
@@ -21,7 +23,28 @@ public class NaveDaoJDBC implements NaveDao{
 	}
 	@Override
 	public void insert(Nave obj) {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		try {
+			ps = conn.prepareStatement("INSERT INTO Nave(nome_nave, tipo_nave, velocidade_nave) VALUES (?,?,?);", Statement.RETURN_GENERATED_KEYS);
+			ps.setString(1, obj.getNome_nave());
+			ps.setString(2, obj.getTipo_nave());
+			ps.setDouble(3, obj.getVelocidade_nave());
+			
+			int r = ps.executeUpdate();
+			if(r > 0) {
+				ResultSet rs = ps.getGeneratedKeys();
+				if(rs.next()) {
+					obj.setId_nave(rs.getInt(1));
+					DB.closeResultSet(rs);
+				}
+				
+			}else throw new DBException("Nothing inserted");
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}
+		
+		
 		
 	}
 

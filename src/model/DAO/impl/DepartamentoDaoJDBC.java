@@ -4,12 +4,14 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import db.DB;
+import db.DBException;
 import model.DAO.DepartamentoDao;
 import model.entities.Departamento;
 import model.entities.Planeta;
@@ -28,7 +30,27 @@ public class DepartamentoDaoJDBC implements DepartamentoDao{
 	
 	@Override
 	public void insert(Departamento obj) {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		try{
+			ps = conn.prepareStatement("INSERT INTO DepartamentoDePilotos(nome_dept, localizacao, especialidade) "
+					+ "VALUES (?,?,?);", Statement.RETURN_GENERATED_KEYS);
+			
+			ps.setString(1, obj.getNome_dept());
+			ps.setInt(2, obj.getLocalizacao().getId_planeta());
+			ps.setString(1, obj.getEspecialidade());
+			
+			int r = ps.executeUpdate();
+			if(r > 0) {
+				ResultSet rs = ps.getGeneratedKeys();
+				if(rs.next()) {
+					obj.setId_dept(rs.getInt(1));
+				}
+				DB.closeResultSet(rs);
+			}else throw new DBException("Nothing inserted");
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}
 		
 	}
 

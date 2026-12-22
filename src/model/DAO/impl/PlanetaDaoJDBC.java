@@ -4,10 +4,12 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
 import db.DB;
+import db.DBException;
 import model.DAO.PlanetaDao;
 import model.entities.Planeta;
 
@@ -24,7 +26,28 @@ public class PlanetaDaoJDBC implements PlanetaDao{
 	
 	@Override
 	public void insert(Planeta obj) {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		try {
+			ps = conn.prepareStatement("INSERT INTO Planeta (nome_planeta, tipo, temperatura, sistema_origem) "
+					+ "VALUES(?,?,?,?);", Statement.RETURN_GENERATED_KEYS);
+			ps.setString(1, obj.getNome_planeta());
+			ps.setString(2, obj.getTipo());
+			ps.setDouble(3, obj.getTemperatura());
+			ps.setString(4, obj.getSistema_origem());
+			
+			int r = ps.executeUpdate();
+			if(r > 0) {
+				ResultSet rs = ps.getGeneratedKeys();
+				if(rs.next()) {
+					obj.setId_planeta(rs.getInt(1));
+				}
+				DB.closeResultSet(rs);
+			}else throw new DBException("Nothing inserted");
+			
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}
 		
 	}
 
