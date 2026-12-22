@@ -37,7 +37,7 @@ public class DepartamentoDaoJDBC implements DepartamentoDao{
 			
 			ps.setString(1, obj.getNome_dept());
 			ps.setInt(2, obj.getLocalizacao().getId_planeta());
-			ps.setString(1, obj.getEspecialidade());
+			ps.setString(3, obj.getEspecialidade());
 			
 			int r = ps.executeUpdate();
 			if(r > 0) {
@@ -50,13 +50,34 @@ public class DepartamentoDaoJDBC implements DepartamentoDao{
 			
 		}catch(SQLException err) {
 			err.printStackTrace();
+		}finally {
+			DB.closeStatement(ps);
 		}
+		
 		
 	}
 
 	@Override
 	public void update(Departamento obj) {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		try{
+			ps = conn.prepareStatement("UPDATE DepartamentoDePilotos "
+					+ "SET nome_dept = ?, localizacao = ?, especialidade = ? "
+					+ "WHERE id_dept = ?;");
+			
+			ps.setString(1, obj.getNome_dept());
+			ps.setInt(2, obj.getLocalizacao().getId_planeta());
+			ps.setString(3, obj.getEspecialidade());
+			ps.setInt(4, obj.getId_dept());
+			
+			ps.executeUpdate();
+			
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}finally {
+			DB.closeStatement(ps);
+		}
 		
 	}
 

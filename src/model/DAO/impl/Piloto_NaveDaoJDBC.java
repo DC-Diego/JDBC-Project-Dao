@@ -41,15 +41,34 @@ public class Piloto_NaveDaoJDBC implements Piloto_NaveDao{
 			
 		}catch(SQLException err) {
 			err.printStackTrace();
+		}finally {
+			DB.closeStatement(ps);
 		}
+		
 		
 		
 		
 	}
 
 	@Override
-	public void update(Piloto_Nave obj) {
-		// TODO Auto-generated method stub
+	public void update(Piloto_Nave obj, Integer oldNave, Integer oldPiloto) {
+		PreparedStatement ps = null;
+		try {
+			ps = conn.prepareStatement("UPDATE Piloto_Nave "
+					+ "SET id_nave = ?, id_piloto = ? "
+					+ "WHERE id_nave = ? AND id_piloto = ?;");
+			ps.setInt(1, obj.getId_nave().getId_nave());
+			ps.setInt(2, obj.getId_piloto().getId_piloto());
+			ps.setInt(3, oldNave);
+			ps.setInt(4, oldPiloto);
+			ps.executeUpdate();
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}finally {
+			DB.closeStatement(ps);
+		}
+		
 		
 	}
 

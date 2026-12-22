@@ -95,6 +95,7 @@ public class main {
 		}
 		
 		
+		/*
 		//Planeta pl = new Planeta(null, "Venus", "Rochoso", 9999.99, "Solar");
 //		Planeta pl = new Planeta(null, "Mercurio", "Rochoso", 999.99, "Solar");
 		Planeta pl = new Planeta(null, "Urano", "Gasoso", 99.99, "Solar");
@@ -108,6 +109,11 @@ public class main {
 			System.out.println(p);
 			
 		}
+		*/
+		//departamentoDao.insert(new Departamento(null, "Volcanic Express", pdao.findById(14), "Mineração de cristais vulcanicos"));
+
+	
+		//pilotoDao.insert(new Piloto(null, "NUGGET VULCANICO", pdao.findById(14), "Pomba", departamentoDao.findById(5), "Mestre", 1200, 17500.00));
 		
 		
 		

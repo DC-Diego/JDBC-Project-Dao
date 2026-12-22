@@ -42,7 +42,10 @@ public class NaveDaoJDBC implements NaveDao{
 			
 		}catch(SQLException err) {
 			err.printStackTrace();
+		}finally {
+			DB.closeStatement(ps);
 		}
+		
 		
 		
 		
@@ -50,7 +53,25 @@ public class NaveDaoJDBC implements NaveDao{
 
 	@Override
 	public void update(Nave obj) {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		try {
+			ps = conn.prepareStatement("UPDATE Nave "
+					+ "SET nome_nave = ?, tipo_nave = ?, velocidade_nave = ? "
+					+ "WHERE id_nave = ?;");
+			ps.setString(1, obj.getNome_nave());
+			ps.setString(2, obj.getTipo_nave());
+			ps.setDouble(3, obj.getVelocidade_nave());
+			ps.setInt(4, obj.getId_nave());
+			
+			ps.executeUpdate();
+			
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}finally {
+			DB.closeStatement(ps);
+		}
+		
 		
 	}
 

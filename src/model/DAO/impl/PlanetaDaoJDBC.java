@@ -47,13 +47,33 @@ public class PlanetaDaoJDBC implements PlanetaDao{
 			
 		}catch(SQLException err) {
 			err.printStackTrace();
+		}finally {
+			DB.closeStatement(ps);
 		}
 		
 	}
 
 	@Override
 	public void update(Planeta obj) {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		try {
+			ps = conn.prepareStatement("UPDATE Planeta "
+					+ "SET nome_planeta =?, tipo = ?, temperatura = ? , sistema_origem = ? "
+					+ "WHERE id_planeta = ?;");
+			ps.setString(1, obj.getNome_planeta());
+			ps.setString(2, obj.getTipo());
+			ps.setDouble(3, obj.getTemperatura());
+			ps.setString(4, obj.getSistema_origem());
+			
+			ps.setInt(5, obj.getId_planeta());
+			ps.executeUpdate();
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}finally {
+			DB.closeStatement(ps);
+		}
+		
 		
 	}
 

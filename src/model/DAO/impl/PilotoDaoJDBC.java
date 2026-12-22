@@ -51,14 +51,39 @@ public class PilotoDaoJDBC implements PilotoDao{
 			}else throw new DBException("Nothing inserted!");
 		}catch(SQLException err) {
 			err.printStackTrace();
+		}finally {
+			DB.closeStatement(ps);
 		}
+		
 		
 		
 	}
 
 	@Override
 	public void update(Piloto obj) {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		try {
+			ps = conn.prepareStatement("UPDATE Piloto "
+					+ "SET nome_piloto = ?, planeta_origem = ?, especie = ?, id_dept = ?, "
+					+ "patente = ?, horas_voo = ?, Salario = ? "
+					+ "WHERE id_piloto = ?;");
+			ps.setString(1, obj.getNome_piloto());
+			ps.setInt(2, obj.getPlaneta_origem().getId_planeta());
+			ps.setString(3, obj.getEspecie());
+			ps.setInt(4, obj.getdepartamento().getId_dept());
+			ps.setString(5, obj.getPatente());
+			ps.setInt(6, obj.getHoras_voo());
+			ps.setDouble(7, obj.getSalario());
+			
+			ps.setInt(8, obj.getId_piloto());
+			
+			ps.executeUpdate();
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}finally {
+			DB.closeStatement(ps);
+		}
 		
 	}
 
