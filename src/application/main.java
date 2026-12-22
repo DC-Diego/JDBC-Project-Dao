@@ -20,8 +20,8 @@ public class main {
 
 		
 		
-		PlanetaDao pdao = Dao_Factory.createPlanetaDao();
-		Planeta planeta = pdao.findById(5);
+		PlanetaDao planetaDao = Dao_Factory.createPlanetaDao();
+		Planeta planeta = planetaDao.findById(5);
 		
 		PilotoDao pilotoDao = Dao_Factory.createPilotoDao();
 		Piloto piloto = pilotoDao.findById(7);
@@ -54,7 +54,7 @@ public class main {
 		
 		System.out.println();
 		
-		for(Planeta p : pdao.findAll()) {
+		for(Planeta p : planetaDao.findAll()) {
 			System.out.println(p);
 			
 		}
@@ -95,27 +95,32 @@ public class main {
 		}
 		
 		
-		/*
+	//	planetaDao.deleteById(planetaDao.findById(17));
+		
+		
+		
 		//Planeta pl = new Planeta(null, "Venus", "Rochoso", 9999.99, "Solar");
 //		Planeta pl = new Planeta(null, "Mercurio", "Rochoso", 999.99, "Solar");
-		Planeta pl = new Planeta(null, "Urano", "Gasoso", 99.99, "Solar");
-		pdao.insert(pl);
+	/*	Planeta pl = new Planeta(null, "Teste", "Gasoso", 99.99, "Solar");
+		planetaDao.insert(pl);
 		System.out.println("\n\nPlaneta inserido:\n"+pl);
 		
 		
 		
 		System.out.println("\nPlanetas: \n");
-		for(Planeta p :  pdao.findAll()) {
+		for(Planeta p :  planetaDao.findAll()) {
 			System.out.println(p);
 			
-		}
-		*/
-		//departamentoDao.insert(new Departamento(null, "Volcanic Express", pdao.findById(14), "Mineração de cristais vulcanicos"));
+		}*/
+		
+		//departamentoDao.insert(new Departamento(null, "Volcanic Express", planetaDao.findById(14), "Mineração de cristais vulcanicos"));
 
 	
-		//pilotoDao.insert(new Piloto(null, "NUGGET VULCANICO", pdao.findById(14), "Pomba", departamentoDao.findById(5), "Mestre", 1200, 17500.00));
+		//pilotoDao.insert(new Piloto(null, "NUGGET VULCANICO", planetaDao.findById(14), "Pomba", departamentoDao.findById(5), "Mestre", 1200, 17500.00));
 		
-		
+		/*Piloto pn = pilotoDao.findById(14);
+		pn.setNome_piloto("Nugget vulcanico");
+		pilotoDao.update(pn);*/
 		
 		
 		/*

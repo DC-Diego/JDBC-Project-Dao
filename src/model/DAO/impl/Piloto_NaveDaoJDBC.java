@@ -3,8 +3,7 @@ package model.DAO.impl;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.SQLException; 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -74,7 +73,19 @@ public class Piloto_NaveDaoJDBC implements Piloto_NaveDao{
 
 	@Override
 	public void deleteById(Piloto_Nave obj) {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		try {
+			ps = conn.prepareStatement("DELETE FROM Piloto_Nave WHERE id_nave = ? AND id_piloto = ?;");
+			ps.setInt(1, obj.getId_nave().getId_nave());
+			ps.setInt(2, obj.getId_piloto().getId_piloto());
+			ps.executeUpdate();
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}finally {
+			DB.closeStatement(ps);
+		}
+		
 		
 	}
 	

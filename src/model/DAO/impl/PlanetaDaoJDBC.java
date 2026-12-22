@@ -79,7 +79,18 @@ public class PlanetaDaoJDBC implements PlanetaDao{
 
 	@Override
 	public void deleteById(Planeta obj) {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		try {
+			ps = conn.prepareStatement("DELETE FROM Planeta WHERE id_planeta = ?;");
+			
+			ps.setInt(1, obj.getId_planeta());
+			ps.executeUpdate();
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}finally {
+			DB.closeStatement(ps);
+		}
 		
 	}
 

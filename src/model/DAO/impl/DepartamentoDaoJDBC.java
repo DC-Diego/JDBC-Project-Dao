@@ -83,7 +83,20 @@ public class DepartamentoDaoJDBC implements DepartamentoDao{
 
 	@Override
 	public void deleteById(Departamento obj) {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		try{
+			ps = conn.prepareStatement("DELETE FROM DepartamentoDePilotos WHERE id_dept = ?;");
+			
+			ps.setInt(1, obj.getId_dept());
+			
+			ps.executeUpdate();
+			
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}finally {
+			DB.closeStatement(ps);
+		}
 		
 	}
 

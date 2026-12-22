@@ -89,7 +89,18 @@ public class PilotoDaoJDBC implements PilotoDao{
 
 	@Override
 	public void deleteById(Piloto obj) {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		try {
+			ps = conn.prepareStatement("DELETE FROM Piloto WHERE id_piloto = ?;");
+			ps.setInt(1, obj.getId_piloto());
+			
+			ps.executeUpdate();
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}finally {
+			DB.closeStatement(ps);
+		}
 		
 	}
 

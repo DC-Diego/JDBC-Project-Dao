@@ -77,7 +77,20 @@ public class NaveDaoJDBC implements NaveDao{
 
 	@Override
 	public void deleteById(Nave obj) {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		try{
+			ps = conn.prepareStatement("DELETE FROM Nave WHERE id_nave = ?;");
+			
+			ps.setInt(1, obj.getId_nave());
+			
+			ps.executeUpdate();
+			
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}finally {
+			DB.closeStatement(ps);
+		}
 		
 	}
 
