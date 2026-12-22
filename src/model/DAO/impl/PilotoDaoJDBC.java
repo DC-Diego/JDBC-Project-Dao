@@ -4,12 +4,14 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import db.DB;
+import db.DBException;
 import model.DAO.PilotoDao;
 import model.entities.Departamento;
 import model.entities.Piloto;
@@ -27,7 +29,30 @@ public class PilotoDaoJDBC implements PilotoDao{
 	
 	@Override
 	public void insert(Piloto obj) {
-		// TODO Auto-generated method stub
+		PreparedStatement ps = null;
+		try {
+			ps = conn.prepareStatement("INSERT INTO Piloto(nome_piloto, planeta_origem, especie, id_dept, "
+					+ "patente, horas_voo, Salario) VALUES(?,?,?,?,?,?,?);", Statement.RETURN_GENERATED_KEYS);
+			ps.setString(1, obj.getNome_piloto());
+			ps.setInt(2, obj.getPlaneta_origem().getId_planeta());
+			ps.setString(3, obj.getEspecie());
+			ps.setInt(4, obj.getdepartamento().getId_dept());
+			ps.setString(5, obj.getPatente());
+			ps.setInt(6, obj.getHoras_voo());
+			ps.setDouble(7, obj.getSalario());
+			
+			int r = ps.executeUpdate();
+			if(r > 0) {
+				ResultSet rs = ps.getGeneratedKeys();
+				if(rs.next()) {
+					obj.setId_piloto(rs.getInt(1));
+				}
+				DB.closeResultSet(rs);
+			}else throw new DBException("Nothing inserted!");
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}
+		
 		
 	}
 
@@ -243,7 +268,7 @@ public class PilotoDaoJDBC implements PilotoDao{
 		piloto.setEspecie(rs.getString("especie"));
 		piloto.setdepartamento(dept);
 		piloto.setPatente(rs.getString("patente"));
-		piloto.setHoras_voo(rs.getDouble("horas_voo"));
+		piloto.setHoras_voo(rs.getInt("horas_voo"));
 		piloto.setSalario(rs.getDouble("Salario"));
 
 		

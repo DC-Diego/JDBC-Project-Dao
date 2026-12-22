@@ -265,7 +265,7 @@ public class Piloto_NaveDaoJDBC implements Piloto_NaveDao{
 		piloto.setEspecie(rs.getString("especie"));
 		piloto.setdepartamento(dept);
 		piloto.setPatente(rs.getString("patente"));
-		piloto.setHoras_voo(rs.getDouble("horas_voo"));
+		piloto.setHoras_voo(rs.getInt("horas_voo"));
 		piloto.setSalario(rs.getDouble("Salario"));
 
 		

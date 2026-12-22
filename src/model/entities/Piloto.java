@@ -11,7 +11,7 @@ public class Piloto implements Serializable{
 	private String nome_piloto;
 	private String especie; 
 	private String patente; 
-	private Double horas_voo; 
+	private Integer horas_voo; 
 	private Double Salario;
 	
 	private Planeta planeta_origem;  
@@ -20,7 +20,7 @@ public class Piloto implements Serializable{
 	public Piloto() {}
 	
 	public Piloto(Integer id_piloto, String nome_piloto, Planeta planeta_origem, String especie, Departamento departamento,
-			String patente, Double horas_voo, Double salario) {
+			String patente, Integer horas_voo, Double salario) {
 		
 		this.id_piloto = id_piloto;
 		this.nome_piloto = nome_piloto;
@@ -106,13 +106,13 @@ public class Piloto implements Serializable{
 
 
 
-	public Double getHoras_voo() {
+	public Integer getHoras_voo() {
 		return horas_voo;
 	}
 
 
 
-	public void setHoras_voo(Double horas_voo) {
+	public void setHoras_voo(Integer horas_voo) {
 		this.horas_voo = horas_voo;
 	}
 
