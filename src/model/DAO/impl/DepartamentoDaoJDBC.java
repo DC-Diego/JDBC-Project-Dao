@@ -5,7 +5,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import db.DB;
 import model.DAO.DepartamentoDao;
@@ -72,6 +74,41 @@ public class DepartamentoDaoJDBC implements DepartamentoDao{
 		return null;
 	}
 
+	@Override
+	public List<Departamento> findByPlaneta(Planeta location){
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		try {
+			ps = conn.prepareStatement("SELECT * FROM DepartamentoDePilotos, Planeta WHERE localizacao = ? AND id_planeta = ?;");
+			ps.setInt(1,location.getId_planeta());
+			ps.setInt(2,location.getId_planeta());
+			rs = ps.executeQuery();
+			
+			List<Departamento> list = new ArrayList<>();
+			Map<Integer, Planeta> map = new HashMap<>();
+			while(rs.next()) {
+				Planeta pl = map.get(rs.getInt("id_planeta"));
+				if(pl == null) {
+					pl = instantiatePlaneta(rs);
+					map.put(rs.getInt("id_planeta"), pl);
+				}
+				Departamento dp = instantiateDepartamento(rs,pl);
+				list.add(dp);
+			}
+			return list;
+		
+			
+		}catch(SQLException err) {
+			err.printStackTrace();
+		}finally {
+			DB.closeResultSet(rs);
+			DB.closeStatement(ps);
+		}
+		
+		
+		
+		return null;
+	}
 
 
 	@Override
